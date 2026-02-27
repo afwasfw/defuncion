@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro Regional de Mortalidad</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Animated background -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="grid-overlay"></div>
+
+    <div class="container container-wide">
+        <!-- Main Form Column -->
+        <main class="form-wrapper glass-panel">
+            <header class="app-header">
+                <div class="header-icon">
+                    <i class="fa-solid fa-file-medical"></i>
+                </div>
+                <div class="header-text">
+                    <h1 id="formTitle">Nuevo Registro</h1>
+                    <p id="formSubtitle">Ingrese los datos para el registro de mortalidad en Azure SQL.</p>
+                </div>
+                <button type="button" id="btnNuevoRegistro" class="btn-secondary pulse-animate" style="display: none;">
+                    <i class="fa-solid fa-plus"></i> Cancelar Edición
+                </button>
+            </header>
+
+            <form id="registroForm" class="modern-form">
+                <input type="hidden" id="registro_id" name="id">
+
+                <div class="form-section">
+                    <h3 class="section-title"><i class="fa-regular fa-id-card"></i> Datos Personales</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="dni">DNI</label>
+                            <div class="input-with-icon">
+                                <i class="fa-solid fa-fingerprint"></i>
+                                <input type="text" id="dni" name="dni" required placeholder="8 dígitos" maxlength="8">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="sexo">Sexo</label>
+                            <div class="select-wrapper">
+                                <select id="sexo" name="sexo" required>
+                                    <option value="" disabled selected>Seleccione</option>
+                                    <option value="MASCULINO">MASCULINO</option>
+                                    <option value="FEMENINO">FEMENINO</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="edad">Edad</label>
+                            <div class="input-with-icon">
+                                <i class="fa-solid fa-cake-candles"></i>
+                                <input type="number" id="edad" name="edad" required min="0" max="150"
+                                    placeholder="Ej: 54">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="estado_civil">Estado Civil</label>
+                            <div class="select-wrapper">
+                                <select id="estado_civil" name="estado_civil" required>
+                                    <option value="" disabled selected>Seleccione</option>
+                                    <option value="SOLTERO">SOLTERO(A)</option>
+                                    <option value="CASADO">CASADO(A)</option>
+                                    <option value="VIUDO">VIUDO(A)</option>
+                                    <option value="DIVORCIADO">DIVORCIADO(A)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3 class="section-title"><i class="fa-solid fa-graduation-cap"></i> Origen e Instrucción</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="nivel_instruccion">Nivel de Instrucción</label>
+                            <div class="select-wrapper">
+                                <select id="nivel_instruccion" name="nivel_instruccion" required>
+                                    <option value="" disabled selected>Seleccione</option>
+                                    <option value="NINGUN NIVEL / ILETRADO">NINGÚN NIVEL / ILETRADO</option>
+                                    <option value="PRIMARIA INCOMPLETA">PRIMARIA INCOMPLETA</option>
+                                    <option value="PRIMARIA COMPLETA">PRIMARIA COMPLETA</option>
+                                    <option value="SECUNDARIA INCOMPLETA">SECUNDARIA INCOMPLETA</option>
+                                    <option value="SECUNDARIA COMPLETA">SECUNDARIA COMPLETA</option>
+                                    <option value="SUPERIOR">SUPERIOR</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="etnia">Etnia</label>
+                            <div class="select-wrapper">
+                                <select id="etnia" name="etnia" required>
+                                    <option value="" disabled selected>Seleccione</option>
+                                    <option value="MESTIZO">MESTIZO</option>
+                                    <option value="INDIGENA">INDÍGENA</option>
+                                    <option value="AFRODESCENDIENTE">AFRODESCENDIENTE</option>
+                                    <option value="OTRO">OTRO</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3 class="section-title"><i class="fa-solid fa-map-location-dot"></i> Ubicación y Fecha</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="departamento">Departamento</label>
+                            <div class="input-with-icon">
+                                <i class="fa-solid fa-map"></i>
+                                <input type="text" id="departamento" name="departamento" required
+                                    placeholder="Ej: LIMA">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="provincia">Provincia</label>
+                            <div class="input-with-icon">
+                                <i class="fa-solid fa-city"></i>
+                                <input type="text" id="provincia" name="provincia" required placeholder="Ej: LIMA">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="distrito">Distrito</label>
+                            <div class="input-with-icon">
+                                <i class="fa-solid fa-building"></i>
+                                <input type="text" id="distrito" name="distrito" required placeholder="Ej: LURIN">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="fecha">Fecha del Suceso</label>
+                            <div class="input-with-icon">
+                                <input type="date" id="fecha" name="fecha" required>
+                            </div>
+                        </div>
+                        <div class="form-group" style="display: none;">
+                            <label for="año">Año</label>
+                            <input type="number" id="año" name="año" required placeholder="Año">
+                        </div>
+                        <div class="form-group" style="display: none;">
+                            <label for="mes">Mes</label>
+                            <input type="number" id="mes" name="mes" required placeholder="Mes">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3 class="section-title"><i class="fa-solid fa-file-waveform"></i> Detalles Finales</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="tipo_lugar">Tipo de Lugar</label>
+                            <div class="select-wrapper">
+                                <select id="tipo_lugar" name="tipo_lugar" required>
+                                    <option value="" disabled selected>Seleccione</option>
+                                    <option value="EESS">EESS</option>
+                                    <option value="VIA PUBLICA">VÍA PÚBLICA</option>
+                                    <option value="DOMICILIO">DOMICILIO</option>
+                                    <option value="OTRO">OTRO</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="institucion">Institución</label>
+                            <div class="select-wrapper">
+                                <select id="institucion" name="institucion" required>
+                                    <option value="" disabled selected>Seleccione</option>
+                                    <option value="ESSALUD">ESSALUD</option>
+                                    <option value="MINSA">MINSA</option>
+                                    <option value="GOBIERNO REGIONAL">GOBIERNO REGIONAL</option>
+                                    <option value="PRIVADO">PRIVADO</option>
+                                    <option value="SIN REGISTRO">SIN REGISTRO</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="muerte_violenta">Muerte Violenta</label>
+                            <div class="select-wrapper">
+                                <select id="muerte_violenta" name="muerte_violenta" required>
+                                    <option value="" disabled selected>Seleccione</option>
+                                    <option value="SIN REGISTRO">SIN REGISTRO</option>
+                                    <option value="ACCIDENTE TRANSITO">ACCIDENTE TRÁNSITO</option>
+                                    <option value="HOMICIDIO">HOMICIDIO</option>
+                                    <option value="SUICIDIO">SUICIDIO</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="tipo_seguro">Tipo de Seguro</label>
+                            <div class="select-wrapper">
+                                <select id="tipo_seguro" name="tipo_seguro" required>
+                                    <option value="" disabled selected>Seleccione</option>
+                                    <option value="ESSALUD">ESSALUD</option>
+                                    <option value="SIS">SIS</option>
+                                    <option value="OTRO ACCIDENTE">OTRO ACCIDENTE</option>
+                                    <option value="SIN REGISTRO">SIN REGISTRO</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="submitBtn" class="btn-primary">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <span id="submitBtnText">Guardar Registro</span>
+                        <div class="spinner" id="spinner"></div>
+                    </button>
+                </div>
+
+                <div id="statusMessage" class="status-message"></div>
+            </form>
+        </main>
+
+        <!-- Sidebar / Table Column -->
+        <aside class="table-wrapper glass-panel">
+            <header class="table-header">
+                <h2><i class="fa-solid fa-database"></i> Registros en Nube</h2>
+                <div class="status-indicator">
+                    <span class="pulse-dot"></span> Azure SQL Active
+                </div>
+            </header>
+
+            <div class="table-container">
+                <table id="registrosTable" class="modern-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>DNI</th>
+                            <th>Fecha</th>
+                            <th>Lugar</th>
+                            <th>Causa</th>
+                            <th class="text-right">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Data fills here via JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="tableSpinner" class="spinner-container">
+                <div class="spinner large-spinner"></div>
+                <p>Cargando registros...</p>
+            </div>
+        </aside>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
